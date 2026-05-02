@@ -5,8 +5,8 @@ COPY --from=ghcr.io/astral-sh/uv:0.6 /uv /uvx /bin/
 
 WORKDIR /app
 
-COPY pyproject.toml .python-version ./
-RUN uv sync --no-dev --no-install-project
+COPY pyproject.toml uv.lock .python-version ./
+RUN uv sync --no-dev --frozen --no-install-project
 
 COPY app/ ./app/
 
