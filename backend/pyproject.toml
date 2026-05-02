@@ -1,0 +1,20 @@
+[project]
+name = "tax-stuff-backend"
+version = "1.0.0"
+description = "Lump-sum settlement gross-up calculator — computes the federal-tax-neutral payout for a multi-year wage settlement awarded in a single year"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "pydantic>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.28",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
