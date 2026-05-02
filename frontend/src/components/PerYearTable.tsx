@@ -30,6 +30,12 @@ export default function PerYearTable({
 
   return (
     <table style={styles.table}>
+      <colgroup>
+        <col style={{ width: "1.75rem" }} />
+        <col style={{ width: "5.25rem" }} />
+        <col style={{ width: "6rem" }} />
+        <col />
+      </colgroup>
       <thead>
         <tr>
           <th style={styles.th}>#</th>
@@ -88,6 +94,7 @@ const styles: Record<string, CSSProperties> = {
     width: "100%",
     borderCollapse: "collapse",
     fontSize: "0.85rem",
+    tableLayout: "fixed",
   },
   th: {
     textAlign: "left",

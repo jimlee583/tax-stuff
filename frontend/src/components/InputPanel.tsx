@@ -25,14 +25,14 @@ export default function InputPanel({
 }: Props) {
   const [lumpSum, setLumpSum] = useState<number>(100_000);
   const [currentYear, setCurrentYear] = useState<number>(maxYear);
-  const [currentAgi, setCurrentAgi] = useState<number>(20_000);
+  const [currentAgi, setCurrentAgi] = useState<number>(100_000);
   const [currentStatus, setCurrentStatus] = useState<FilingStatus>("single");
 
   const [n, setN] = useState<number>(5);
   const [lookbackStatus, setLookbackStatus] =
     useState<FilingStatus>("single");
   const [rows, setRows] = useState<LookbackRow[]>(() =>
-    initialRows(5, maxYear, 20_000),
+    initialRows(5, maxYear, 100_000),
   );
 
   const [validationError, setValidationError] = useState<string | null>(null);
@@ -285,7 +285,7 @@ function resizeRows(
   let candidate = awardYear - 1;
   while (out.length < newCount) {
     while (taken.has(candidate) && candidate > 1900) candidate--;
-    out.push({ year: candidate, agi: 20_000 });
+    out.push({ year: candidate, agi: 100_000 });
     taken.add(candidate);
     candidate--;
   }
